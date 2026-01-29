@@ -1,24 +1,31 @@
-# 🤖 AI-Fi :: Maverick Pro (The Intelligence Core)
+# 🤖 AI-Fi :: Maverick Pro (Intelligence Ingestor)
 
-## 🌌 Overview
-**Maverick Pro** is the analytical compute node. It processes raw market data, social sentiment, and genetic optimization loops to provide 'Oracle' signals to the Strategy Engine.
+## 🌌 The Sensory Core
+Maverick Pro acts as the cluster's sensory array, scraping high-frequency sentiment data and optimizing the genetic parameters that drive the AI's decision-making.
 
-## 🧠 Role & Responsibility
-- **Evolutionary Optimization**: Runs the genetic loops that tune the system's trading DNA (`dna_v2.json`).
-- **Sentinel Scraping**: Monitors social and market trends (`SentimentScraper.cjs`).
-- **Oracle Bridge**: Acts as the interface between raw data and actionable strategy signals.
+## 🧠 Logic Flow: Genetic Optimization
+```mermaid
+sequenceDiagram
+    participant S as SentimentScraper
+    participant D as dna_v2.json
+    participant O as GeneticOptimizer
+    participant B as OracleBridge
+    
+    S->>D: Inject Live Sentiment
+    O->>D: Read Parameters
+    O->>O: Mutate Strategy
+    O->>D: Save Optimized DNA
+    D->>B: Provide High-Conviction Signal
+```
 
-## 📂 File Manifest
-- `GeneticOptimizer.cjs`: The core engine for evolutionary strategy refinement.
-- `SentimentScraper.cjs`: Real-time social sentiment ingestor.
-- `OracleBridge.cjs`: The API bridge to the Strategy Engine.
-- `dna_v2.json`: The persistent state of the system's learned behaviors.
-- `StrategyKernel.cjs`: Low-level logic for strategy execution on this node.
+## 📂 Deep File Manifest
+- **`GeneticOptimizer.cjs`**: Implements a crossover-mutation algorithm for parameter tuning.
+- **`SentimentScraper.cjs`**: Multi-source social harvester (X, Reddit, News).
+- **`OracleBridge.cjs`**: Translates raw sentiment into a `signalStrength` integer (0-100).
 
-## 🚀 Restoration Deep Dive
-1. **Runtime**: Node.js 18+ is required.
-2. **Dependencies**: `npm install` to restore `node_modules`.
-3. **Configuration**: Ensure the `dna_v2.json` is present; without it, the system reverts to base instincts.
-4. **Daemonization**: Use PM2 to keep `GeneticOptimizer.cjs` and `SentimentScraper.cjs` online.
-   - `pm2 start GeneticOptimizer.cjs --name "Optimizer"`
-   - `pm2 start SentimentScraper.cjs --name "Scraper"`
+## 🛠️ Failure Modes & Mitigations
+| Failure | Mitigation |
+| :--- | :--- |
+| **API Rate Limit** | Scraper falls back to rotating proxies or delay-throttling. |
+| **DNA Corruption** | Revert to `dna_v2.json.bak` or re-initialize from seed. |
+| **Node.js Memory Leak** | PM2 auto-restart on memory threshold reaching 1GB. |
