@@ -1,15 +1,24 @@
-# 🤖 AI-Fi :: Maverick Pro (Inference & Intel)
+# 🤖 AI-Fi :: Maverick Pro (The Intelligence Core)
 
-The intelligence node responsible for sentiment analysis, scrapers, and genetic optimization.
+## 🌌 Overview
+**Maverick Pro** is the analytical compute node. It processes raw market data, social sentiment, and genetic optimization loops to provide 'Oracle' signals to the Strategy Engine.
 
-## 🛠️ Role
-- Running `SentimentScraper.cjs`.
-- Processing `dna_v2.json` via `GeneticOptimizer.cjs`.
-- Providing market intelligence 'Oracle' signals.
+## 🧠 Role & Responsibility
+- **Evolutionary Optimization**: Runs the genetic loops that tune the system's trading DNA (`dna_v2.json`).
+- **Sentinel Scraping**: Monitors social and market trends (`SentimentScraper.cjs`).
+- **Oracle Bridge**: Acts as the interface between raw data and actionable strategy signals.
 
-## 🚀 Restoration Instructions
-1. **Provision**: Ubuntu 22.04 instance.
-2. **Clone**: `git clone [url] /root`.
-3. **Dependencies**: `npm install`.
-4. **Environment**: Ensure Node.js 18+ is installed.
-5. **Run**: Start services as defined in your PM2 or systemd config (e.g., `node GeneticOptimizer.cjs`).
+## 📂 File Manifest
+- `GeneticOptimizer.cjs`: The core engine for evolutionary strategy refinement.
+- `SentimentScraper.cjs`: Real-time social sentiment ingestor.
+- `OracleBridge.cjs`: The API bridge to the Strategy Engine.
+- `dna_v2.json`: The persistent state of the system's learned behaviors.
+- `StrategyKernel.cjs`: Low-level logic for strategy execution on this node.
+
+## 🚀 Restoration Deep Dive
+1. **Runtime**: Node.js 18+ is required.
+2. **Dependencies**: `npm install` to restore `node_modules`.
+3. **Configuration**: Ensure the `dna_v2.json` is present; without it, the system reverts to base instincts.
+4. **Daemonization**: Use PM2 to keep `GeneticOptimizer.cjs` and `SentimentScraper.cjs` online.
+   - `pm2 start GeneticOptimizer.cjs --name "Optimizer"`
+   - `pm2 start SentimentScraper.cjs --name "Scraper"`
